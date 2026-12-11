@@ -26,6 +26,10 @@ Get the latest installer from the [Releases page](https://github.com/rbughao/t4b
 
 The installers contain no API keys or connector credentials; you add your own after installing.
 
+## What's new in 0.3.0
+
+- **Share with other T4B users.** Send a reply or a whole chat to colleagues through a team folder or as a file, with no server or account. [More](#share-with-other-t4b-users)
+
 ## What's new in 0.2.9
 
 - **Fixed: "Cannot read properties of undefined (reading 'role')".** Chats no longer fail when connector tools fill most of a model's context, and the newest tool result is always kept.
@@ -238,6 +242,28 @@ Workflows can be exported to a file and imported by colleagues.
 |---|---|---|
 | ![Agent mode: a plan checklist, a comparison table and a recommendation](docs/images/agent-mode.jpg) | ![The Workflows list with three saved workflows](docs/images/workflows.jpg) | ![The run form asking for a spreadsheet and a month](docs/images/workflow-run.jpg) |
 
+### Share with other T4B users
+
+Send a reply or a whole chat to colleagues who use T4B 0.3.0 or later. There's no server or account: T4B uses a folder your team already shares, or a file you send yourself.
+
+**Set up a team folder (once).** Click **Shared** in the sidebar, then **Choose folder**, and pick a folder everyone can open, such as a network drive, OneDrive or SharePoint. Each person picks the same folder and sets the name others see. You can skip this and share files instead.
+
+**To share:**
+1. Hover over a reply, in a chat or a notebook, and click **Share**. For a whole chat, use **Save → Share with T4B users…**
+2. Check the preview, and add a note if you like.
+3. Choose **Everyone** or specific people and click **Send**, or click **Save as a file** to send a `.t4bshare` file by email or Teams.
+
+![Sharing a reply: the preview, the option to hide personal details, and choosing who gets it](docs/images/share-dialog.jpg)
+
+**To read what others share,** open **Shared** in the sidebar. T4B checks the team folder every 30 seconds and notifies you. Open an item to read it, save it as Word, PDF or Markdown, or click **Use in a new chat** to ask questions about it. For a `.t4bshare` file, click **Open a file**.
+
+- **What is shared:** only the conversation you can see. Attached files' contents, instructions, the model's reasoning and API keys are never included.
+- **Personal details are hidden** unless you untick the box. T4B recognises patterns such as emails, phone numbers and NRICs, but not names.
+- **Who can read it:** anyone who can open the team folder. Choosing people only decides who is notified.
+- **Who sent it:** sender names aren't verified, so use a folder that only your team can write to.
+- **Taking it back:** delete its file from the team folder. Copies people already received stay with them.
+- Used in a chat, shared content gets T4B's [prompt-injection protection](#protection-against-prompt-injection), like any attachment.
+
 ### Run your Tootsy Chrome extension tiles
 
 If you use **Tootsy**, the Chrome extension with prompt tiles, T4B can run those tiles for you: ask *"Run my Weekly KPIs tile for EMEA"*. The tile runs in your Chrome, in the background, with the model you set up in Tootsy, and T4B uses its answer in the reply.
@@ -357,7 +383,7 @@ You can also connect **MCP servers** (Settings → MCP Servers) for services suc
 
 - **Safe links and images.** Links in replies open in your normal browser, never inside T4B, and images from remote servers in replies are not loaded.
 - **Your data stays on your computer.** Chats, notebooks and memories are stored in T4B's data folder (`%APPDATA%\airo` on Windows), and API keys are encrypted with your operating system's own protection. Back up that folder to keep a copy (**Settings → General → Your data**).
-- **What leaves your computer.** Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
+- **What leaves your computer.** Anything you [share with other T4B users](#share-with-other-t4b-users) goes to the folder or file you choose. Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
 
 ### Protection against prompt injection
 
@@ -400,6 +426,7 @@ No defence against prompt injection is perfect, because the AI reads the content
 | Local model is slow | Pick a smaller model, turn off 🧠 thinking, and check **Status** to see whether the model is on the GPU or the CPU |
 | The model doesn't use a tool | Small models sometimes ignore tools. Try a larger model, set 🔧 to **On**, or name the tool or service ("search the web for…", "…in Jira"): T4B only attaches connectors your request relates to |
 | A page comes back empty or "needs a sign-in" | Turn on **Settings → Tools → Browser → Show the browser window**, sign in to the site yourself in that window, then ask T4B to continue browsing |
+| Something a colleague shared hasn't arrived | Check that you both chose the same folder in **Shared**, that its drive is connected (OneDrive and SharePoint need to finish syncing), and that you both have T4B 0.3.0 or later |
 | T4B says "Waiting for Tootsy" | Open Chrome with the profile you paired (use the Chrome Web Store version of Tootsy), and check Tootsy → Settings → T4B desktop app: **Let T4B run tiles here** ticked, the same pairing code and port as in T4B |
 | A website monitor says "couldn't be found (DNS)" | Check the address. Intranet sites only work when your computer is on that network (or VPN) |
 | "Possible prompt injection" appears | Something T4B read looks like instructions aimed at the AI. Your chat is fine; just check each approval it asks for in that reply and deny anything you didn't ask for |
