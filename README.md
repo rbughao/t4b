@@ -26,6 +26,11 @@ Get the latest installer from the [Releases page](https://github.com/rbughao/t4b
 
 The installers contain no API keys or connector credentials; you add your own after installing.
 
+## What's new in 0.4.0
+
+- **Create your own agents.** Describe a job and T4B drafts the agent, or start from a template. Personas is now called Agents, and yours are kept. [More](#create-your-own-agents)
+- **Artifacts.** Ask for a dashboard, calculator or small app and it opens beside the chat. T4B hosts it, and you can share it with people on your network. [More](#artifacts-pages-dashboards-and-small-apps)
+
 ## What's new in 0.3.0
 
 - **Share with other T4B users.** Send a reply or a whole chat to colleagues through a team folder or as a file, with no server or account. [More](#share-with-other-t4b-users)
@@ -242,6 +247,41 @@ Workflows can be exported to a file and imported by colleagues.
 |---|---|---|
 | ![Agent mode: a plan checklist, a comparison table and a recommendation](docs/images/agent-mode.jpg) | ![The Workflows list with three saved workflows](docs/images/workflows.jpg) | ![The run form asking for a spreadsheet and a month](docs/images/workflow-run.jpg) |
 
+### Create your own agents
+
+An agent is an assistant for one job, with its own instructions, model, tools and notebook. (Before 0.4.0 these were called personas.)
+
+1. Click **Agents** in the sidebar, then **New agent**.
+2. Describe the job, choose a model and click **Draft it**. The model writes the instructions, picks the tools and suggests example tasks. You can also start from a template (Researcher, Page Builder, Data Analyst or Report Writer) or a blank agent.
+3. Check everything, change what you like, and click **Save agent**. Then click **Chat** to give it a task.
+
+- **Works on its own:** the agent plans the task and works through the steps with its tools ([agent mode](#workflows-and-agent-mode)). It still asks before actions that need your approval.
+- **Tools:** give it only what it needs. An agent that works with files asks you to choose a folder first, and can then always ask to write files there.
+- Larger models write better drafts and are more reliable at tasks with several steps.
+
+![The agent editor with a drafted Invoice Checker: instructions, model, tools and example tasks](docs/images/agent-editor.jpg)
+
+### Artifacts: pages, dashboards and small apps
+
+Ask for something you can open and use, such as *"Build a loan repayment calculator"* or *"Turn this table into a dashboard"*. The page opens beside the chat.
+
+![A sales dashboard open beside the chat that made it](docs/images/artifact.jpg)
+
+- **If a model only writes the code,** point at the code and click **Open as page**.
+- **Keep a reply as a page:** **Save → Keep as a page** turns any reply into a report, with its charts drawn.
+- **Change it:** ask in the chat, or edit it under **Source**. The last 20 versions are kept.
+- **Find it later:** **Artifacts** in the sidebar lists them all. You can also open a page in your browser or save it as an HTML file.
+
+**Share a page on your network.** T4B hosts your pages with a small built-in web server. Only your computer can open them until you click **Share** on a page and send people its link.
+
+- The link works while T4B is open, for people on the same office or home network. Windows may ask you to allow T4B through the firewall.
+- Anyone on the network with the link can open the page, and the connection isn't encrypted, so don't share confidential pages this way.
+- Clicking **Shared** again stops sharing, and the old link never works again.
+- T4B asks you before the AI changes a page you have shared.
+- Switch the web server off at the top of **Artifacts** if you don't want it.
+
+**Pages are locked down.** They can't use the internet, open T4B's data or see your other pages. That also means everything must be inside the page (no web fonts or online libraries), and a page forgets what you typed when you close it.
+
 ### Share with other T4B users
 
 Send a reply or a whole chat to colleagues who use T4B 0.3.0 or later. There's no server or account: T4B uses a folder your team already shares, or a file you send yourself.
@@ -324,7 +364,7 @@ For tasks that need more than reading one page, such as using a site's search bo
 
   ![A notebook answering from two policy documents, with Full documents switched on](docs/images/notebook-full-documents.jpg)
 
-- **Personas** (sidebar → Personas). Saved assistants with their own instructions, model, tools and notebook. For example, *Contract Reviewer* using a local model and your legal notebook.
+- **Agents** (sidebar → Agents). Assistants for a particular job, with their own instructions, model, tools and notebook. For example, *Contract Reviewer* using a local model and your legal notebook. [Create your own](#create-your-own-agents).
 - **Compare** (sidebar → Compare). Send one prompt to two or three models side by side and compare their answers, speed and cost.
 
   ![Three models answering the same prompt, with speed and token counts for each](docs/images/compare-models.jpg)
@@ -338,9 +378,9 @@ For tasks that need more than reading one page, such as using a site's search bo
 
   ![Status: model servers, GPU use and monthly spending by model](docs/images/status-spending.jpg)
 
-| Personas | Tagged replies | Code panel |
+| Agents | Tagged replies | Code panel |
 |---|---|---|
-| ![Personas list](docs/images/personas.jpg) | ![Tagged replies view](docs/images/tagged-view.jpg) | ![Code side panel next to the chat](docs/images/code-panel.jpg) |
+| ![Agents list](docs/images/agents.jpg) | ![Tagged replies view](docs/images/tagged-view.jpg) | ![Code side panel next to the chat](docs/images/code-panel.jpg) |
 
 ## 6. Tools: what T4B can do for you
 
@@ -352,6 +392,7 @@ T4B's tools let the model act, not just talk. Each tool is only offered when you
 | "Summarise https://…" | **Read web pages** (uses a hidden browser for pages that need JavaScript) |
 | "Search the Contoso shop for laptops and tell me the cheapest" | **Browse websites** (asks before each click or entry) |
 | "Monitor acme.com every 5 minutes", "Is our site down?" | **Website monitors** |
+| "Build a dashboard from this table" | **Artifacts** |
 | "Run my Weekly KPIs tile for EMEA" | **Tootsy tiles** (asks before each run) |
 | "Find the invoice that mentions PO-4471" (folder granted) | **Search files** |
 | "Total sales by region in sales.xlsx" | **Analyse spreadsheets** (exact SQL, no guessing) |
@@ -383,7 +424,7 @@ You can also connect **MCP servers** (Settings → MCP Servers) for services suc
 
 - **Safe links and images.** Links in replies open in your normal browser, never inside T4B, and images from remote servers in replies are not loaded.
 - **Your data stays on your computer.** Chats, notebooks and memories are stored in T4B's data folder (`%APPDATA%\airo` on Windows), and API keys are encrypted with your operating system's own protection. Back up that folder to keep a copy (**Settings → General → Your data**).
-- **What leaves your computer.** Anything you [share with other T4B users](#share-with-other-t4b-users) goes to the folder or file you choose. Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
+- **What leaves your computer.** Anything you [share with other T4B users](#share-with-other-t4b-users) goes to the folder or file you choose, and an [artifact](#artifacts-pages-dashboards-and-small-apps) you share can be opened on your network. Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
 
 ### Protection against prompt injection
 
@@ -426,6 +467,7 @@ No defence against prompt injection is perfect, because the AI reads the content
 | Local model is slow | Pick a smaller model, turn off 🧠 thinking, and check **Status** to see whether the model is on the GPU or the CPU |
 | The model doesn't use a tool | Small models sometimes ignore tools. Try a larger model, set 🔧 to **On**, or name the tool or service ("search the web for…", "…in Jira"): T4B only attaches connectors your request relates to |
 | A page comes back empty or "needs a sign-in" | Turn on **Settings → Tools → Browser → Show the browser window**, sign in to the site yourself in that window, then ask T4B to continue browsing |
+| A shared artifact link doesn't open on another computer | Keep T4B open, check that both computers are on the same network, and allow T4B through the firewall. Guest Wi-Fi often blocks this. If your computer changed networks, copy the link again |
 | Something a colleague shared hasn't arrived | Check that you both chose the same folder in **Shared**, that its drive is connected (OneDrive and SharePoint need to finish syncing), and that you both have T4B 0.3.0 or later |
 | T4B says "Waiting for Tootsy" | Open Chrome with the profile you paired (use the Chrome Web Store version of Tootsy), and check Tootsy → Settings → T4B desktop app: **Let T4B run tiles here** ticked, the same pairing code and port as in T4B |
 | A website monitor says "couldn't be found (DNS)" | Check the address. Intranet sites only work when your computer is on that network (or VPN) |
@@ -469,7 +511,7 @@ Each use case lists the T4B features it relies on and a prompt you can adapt.
 | 19 | Data & Analytics | [Ad-hoc questions over exports](#19-data--analytics--ad-hoc-questions-over-exports) |
 | 20 | Project Management | [Meeting notes to action plan](#20-project-management--meeting-notes-to-action-plan) |
 
-The screenshot at the top of this page shows the pattern behind many of these: a persona (*Business Analyst*) reads an attached PDF, a spreadsheet and a web article, then answers with a sourced table and a recommendation.
+The screenshot at the top of this page shows the pattern behind many of these: an agent (*Business Analyst*) reads an attached PDF, a spreadsheet and a web article, then answers with a sourced table and a recommendation.
 
 ### 1. Finance — Month-end variance commentary
 Explain why actuals differ from budget without retyping numbers into a chat.
@@ -484,7 +526,7 @@ Find documents in shared folders by what's inside them, including scanned PDFs.
 
 ### 3. Sales — Account research before a meeting
 Build a one-page brief on a prospect in minutes.
-- **Uses:** **Web search** and **Read web pages**, a *Sales Researcher* persona, **Create documents**
+- **Uses:** **Web search** and **Read web pages**, a *Sales Researcher* agent, **Create documents**
 - **Try:** *"Research Acme Logistics: what they do, recent news from the last 3 months, leadership, and likely priorities. Cite sources. Save as Acme brief.pdf."*
 
 ### 4. Sales — Proposal and RFP drafting
@@ -499,12 +541,12 @@ Keep a weekly pulse on competitors without manual browsing.
 
 ### 6. Marketing — Campaign content in many formats
 Turn one brief into on-brand copy for every channel.
-- **Uses:** Skills (*Rewrite*, *Shorten*), a *Brand Voice* persona with your style guide, **Compare** to pick the best model's copy
+- **Uses:** Skills (*Rewrite*, *Shorten*), a *Brand Voice* agent with your style guide, **Compare** to pick the best model's copy
 - **Try:** *"From this launch brief, write a LinkedIn post, a 50-word email teaser, three ad headlines (max 30 characters) and a press-release opening paragraph."*
 
 ### 7. Human Resources — Policy assistant for employees
 Give staff instant, sourced answers about handbook policies.
-- **Uses:** a **Notebook** of the employee handbook (full-document mode), an *HR Helper* persona, a local model
+- **Uses:** a **Notebook** of the employee handbook (full-document mode), an *HR Helper* agent, a local model
 - **Try:** *"How many days of parental leave do we offer, and how do I apply?"* The answer cites the policy file it came from.
 
 ### 8. Human Resources — CV screening against a role
@@ -515,7 +557,7 @@ Shortlist candidates consistently and fairly against stated criteria.
 
 ### 9. Legal — Contract review and clause comparison
 Spot risky or non-standard clauses quickly.
-- **Uses:** attachments (Word and PDF), a *Contract Reviewer* persona with your playbook in a notebook, a local model
+- **Uses:** attachments (Word and PDF), a *Contract Reviewer* agent with your playbook in a notebook, a local model
 - **Try:** *"Compare the attached supplier agreement with our standard terms in the Legal Playbook notebook. List every deviation in liability, termination, data protection and payment terms, with clause numbers."*
 
 ### 10. Compliance & Risk — Regulation tracking and gap checks
@@ -540,7 +582,7 @@ Understand unfamiliar code and keep documentation current.
 
 ### 14. Customer Support — Answer drafting from the knowledge base
 Give agents accurate draft replies in seconds.
-- **Uses:** a **Notebook** of help-centre articles, a *Support Agent* persona, **Quick ask** (Ctrl+Shift+Space) from any app
+- **Uses:** a **Notebook** of help-centre articles, a *Support Helper* agent, **Quick ask** (Ctrl+Shift+Space) from any app
 - **Try:** paste a customer email and ask *"Draft a friendly reply using only our help articles; include the article links."*
 
 ### 15. Customer Support — Complaint and feedback analysis
@@ -577,7 +619,7 @@ Never lose an action item again.
 
 ## Rolling T4B out across a company
 
-- Create a **persona** per team, with the right model, tools and notebook, so people start from a good setup.
+- Create an **agent** per team, with the right model, tools and notebook, so people start from a good setup.
 - Keep **tool approval** on its default (*Ask before actions*) and **leak protection** on.
 - Set a **monthly budget** under **Status → Spending** to track cloud costs.
 - Prefer **local or company-hosted models** for regulated or confidential work.
