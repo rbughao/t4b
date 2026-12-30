@@ -26,6 +26,10 @@ Get the latest installer from the [Releases page](https://github.com/rbughao/t4b
 
 The installers contain no API keys or connector credentials; you add your own after installing.
 
+## What's new in 0.4.1
+
+- **Passwords for shared pages.** When you share an artifact on your network, visitors can be asked for a user name and password first. [More](#artifacts-pages-dashboards-and-small-apps)
+
 ## What's new in 0.4.0
 
 - **Create your own agents.** Describe a job and T4B drafts the agent, or start from a template. Personas is now called Agents, and yours are kept. [More](#create-your-own-agents)
@@ -274,8 +278,14 @@ Ask for something you can open and use, such as *"Build a loan repayment calcula
 
 **Share a page on your network.** T4B hosts your pages with a small built-in web server. Only your computer can open them until you click **Share** on a page and send people its link.
 
+![Setting a login when sharing, the sign-in page visitors see, and the page after signing in](docs/images/artifact-login.jpg)
+
+- **Ask for a login.** This is already selected when you share, with a suggested password. Click **Share and copy sign-in details** and paste them into a message. T4B can't show the password again; use **Change login** to set a new one, which also signs everyone out.
+- Everyone you invite to a page uses the same login. Signing in lasts up to 12 hours, or until T4B restarts. Five wrong tries from one computer means a five-minute wait.
+- Prefer no password? Choose **Anyone with the link**. Pages you shared before 0.4.1 work this way until you click **Add a password**.
+
 - The link works while T4B is open, for people on the same office or home network. Windows may ask you to allow T4B through the firewall.
-- Anyone on the network with the link can open the page, and the connection isn't encrypted, so don't share confidential pages this way.
+- The connection isn't encrypted, so someone able to watch your network could read the page and its password. Don't share confidential pages this way, and don't reuse one of your own passwords.
 - Clicking **Shared** again stops sharing, and the old link never works again.
 - T4B asks you before the AI changes a page you have shared.
 - Switch the web server off at the top of **Artifacts** if you don't want it.
@@ -424,7 +434,7 @@ You can also connect **MCP servers** (Settings → MCP Servers) for services suc
 
 - **Safe links and images.** Links in replies open in your normal browser, never inside T4B, and images from remote servers in replies are not loaded.
 - **Your data stays on your computer.** Chats, notebooks and memories are stored in T4B's data folder (`%APPDATA%\airo` on Windows), and API keys are encrypted with your operating system's own protection. Back up that folder to keep a copy (**Settings → General → Your data**).
-- **What leaves your computer.** Anything you [share with other T4B users](#share-with-other-t4b-users) goes to the folder or file you choose, and an [artifact](#artifacts-pages-dashboards-and-small-apps) you share can be opened on your network. Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
+- **What leaves your computer.** Anything you [share with other T4B users](#share-with-other-t4b-users) goes to the folder or file you choose, and an [artifact](#artifacts-pages-dashboards-and-small-apps) you share can be opened on your network, by people with its login if you set one. Your messages and attachments go to the model provider you chose. With a local model, nothing leaves your computer except the web searches and pages you ask for.
 
 ### Protection against prompt injection
 
@@ -468,6 +478,7 @@ No defence against prompt injection is perfect, because the AI reads the content
 | The model doesn't use a tool | Small models sometimes ignore tools. Try a larger model, set 🔧 to **On**, or name the tool or service ("search the web for…", "…in Jira"): T4B only attaches connectors your request relates to |
 | A page comes back empty or "needs a sign-in" | Turn on **Settings → Tools → Browser → Show the browser window**, sign in to the site yourself in that window, then ask T4B to continue browsing |
 | A shared artifact link doesn't open on another computer | Keep T4B open, check that both computers are on the same network, and allow T4B through the firewall. Guest Wi-Fi often blocks this. If your computer changed networks, copy the link again |
+| Someone can't sign in to a shared artifact | Click **Change login** on the artifact and send them the new details. After five wrong tries they need to wait five minutes |
 | Something a colleague shared hasn't arrived | Check that you both chose the same folder in **Shared**, that its drive is connected (OneDrive and SharePoint need to finish syncing), and that you both have T4B 0.3.0 or later |
 | T4B says "Waiting for Tootsy" | Open Chrome with the profile you paired (use the Chrome Web Store version of Tootsy), and check Tootsy → Settings → T4B desktop app: **Let T4B run tiles here** ticked, the same pairing code and port as in T4B |
 | A website monitor says "couldn't be found (DNS)" | Check the address. Intranet sites only work when your computer is on that network (or VPN) |
